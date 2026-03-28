@@ -10,6 +10,19 @@ struct PUTEntry: TimelineEntry {
 struct PUTProvider: AppIntentTimelineProvider {
     typealias Intent = PUTWidgetConfigurationIntent
 
+    func recommendations() -> [AppIntentRecommendation<PUTWidgetConfigurationIntent>] {
+        var intent: PUTWidgetConfigurationIntent = PUTWidgetConfigurationIntent()
+        let state: DashboardState = SharedStore.shared.load(persistInitialState: false)
+
+        intent.goal = state.netWorthGoal
+        intent.startDate = state.customRangeStart
+        intent.endDate = state.customRangeEnd
+
+        return [
+            AppIntentRecommendation(intent: intent, description: "Current PUT"),
+        ]
+    }
+
     func placeholder(in context: Context) -> PUTEntry {
         let state: DashboardState = SharedStore.shared.load(persistInitialState: false)
         return PUTEntry(date: Date(), snapshot: WorthProgressCalculator.snapshot(for: state, now: Date()))

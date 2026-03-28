@@ -4,6 +4,23 @@ import Foundation
 struct PUTWidgetConfigurationIntent: WidgetConfigurationIntent {
     static let description: IntentDescription = IntentDescription("Quickly update PUT from the widget editor.")
     static let title: LocalizedStringResource = "PUT Settings"
+    static var parameterSummary: some ParameterSummary {
+        Summary("Update PUT") {
+            \.$goal
+            \.$startDate
+            \.$endDate
+            \.$quickAddName1
+            \.$quickAddAmount1
+            \.$quickAddName2
+            \.$quickAddAmount2
+            \.$quickAddName3
+            \.$quickAddAmount3
+            \.$quickAddName4
+            \.$quickAddAmount4
+            \.$quickAddName5
+            \.$quickAddAmount5
+        }
+    }
 
     @Parameter(title: "Goal", controlStyle: .field)
     var goal: Double?
