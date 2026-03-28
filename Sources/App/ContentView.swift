@@ -43,7 +43,7 @@ struct ContentView: View {
                         }
                     }
 
-                    LabeledEditorSection(title: "Goal Progress") {
+                    LabeledEditorSection(title: "Time Progress") {
                         VStack(alignment: .leading, spacing: 10) {
                             DateFieldRow(title: "Start", selection: startDateBinding, showsTodayButton: true) {
                                 model.jumpStartDateToToday()
