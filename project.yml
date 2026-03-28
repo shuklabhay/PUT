@@ -16,12 +16,12 @@ targets:
     sources:
       - path: Sources/App
       - path: Sources/Shared
-      - path: Sources/Widget/PUTWidgetConfigurationIntent.swift
       - path: Resources/App
     entitlements:
       path: Config/PUT.entitlements
       properties:
-        com.apple.security.files.downloads.read-write: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-write:
+          - Library/Application Support/PUT/
     info:
       path: Config/PUT-Info.plist
       properties:
@@ -51,7 +51,8 @@ targets:
     entitlements:
       path: Config/PUTWidget.entitlements
       properties:
-        com.apple.security.files.downloads.read-write: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-write:
+          - Library/Application Support/PUT/
     info:
       path: Config/PUTWidget-Info.plist
       properties:

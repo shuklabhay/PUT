@@ -1,4 +1,3 @@
-import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -7,38 +6,29 @@ struct PUTEntry: TimelineEntry {
     let snapshot: WidgetSnapshot
 }
 
-struct PUTProvider: AppIntentTimelineProvider {
-    typealias Intent = PUTWidgetConfigurationIntent
-
-    func recommendations() -> [AppIntentRecommendation<PUTWidgetConfigurationIntent>] {
-        return [
-            AppIntentRecommendation(intent: PUTWidgetConfigurationIntent(), description: "Current PUT"),
-        ]
-    }
-
+struct PUTProvider: TimelineProvider {
     func placeholder(in context: Context) -> PUTEntry {
-        let state: DashboardState = SharedStore.shared.load(persistInitialState: false)
-        return PUTEntry(date: Date(), snapshot: WorthProgressCalculator.snapshot(for: state, now: Date()))
+        entry(date: Date())
     }
 
-    func snapshot(for configuration: PUTWidgetConfigurationIntent, in context: Context) async -> PUTEntry {
-        entry(for: configuration, date: Date())
+    func getSnapshot(in context: Context, completion: @escaping (PUTEntry) -> Void) -> Void {
+        completion(entry(date: Date()))
     }
 
-    func timeline(for configuration: PUTWidgetConfigurationIntent, in context: Context) async -> Timeline<PUTEntry> {
+    func getTimeline(in context: Context, completion: @escaping (Timeline<PUTEntry>) -> Void) -> Void {
         let now: Date = Date()
-        let entry: PUTEntry = entry(for: configuration, date: now)
+        let entry: PUTEntry = entry(date: now)
         let nextRefresh: Date = Calendar.current.nextDate(
             after: now,
             matching: DateComponents(hour: 0, minute: 0, second: 5),
             matchingPolicy: .nextTime
         ) ?? now.addingTimeInterval(60 * 60)
 
-        return Timeline(entries: [entry], policy: .after(nextRefresh))
+        completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
     }
 
-    private func entry(for configuration: PUTWidgetConfigurationIntent, date: Date) -> PUTEntry {
-        let state: DashboardState = SharedStore.shared.applyWidgetEditCommand(configuration.command)
+    private func entry(date: Date) -> PUTEntry {
+        let state: DashboardState = SharedStore.shared.load(persistInitialState: false)
         return PUTEntry(date: date, snapshot: WorthProgressCalculator.snapshot(for: state, now: date))
     }
 }
@@ -57,7 +47,7 @@ struct PUTWidgetEntryView: View {
 
 struct PUTWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: SharedConstants.widgetKind, intent: PUTWidgetConfigurationIntent.self, provider: PUTProvider()) { entry in
+        StaticConfiguration(kind: SharedConstants.widgetKind, provider: PUTProvider()) { entry in
             PUTWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("PUT")

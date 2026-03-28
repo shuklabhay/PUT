@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct ContentView: View {
@@ -87,6 +88,12 @@ struct ContentView: View {
         }
         .padding(20)
         .background(Color(hex: "F4F5F7"))
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.reloadFromStore()
+        }
+        .onReceive(DistributedNotificationCenter.default().publisher(for: Notification.Name(SharedConstants.dashboardDidChangeNotificationName))) { _ in
+            model.reloadFromStore()
+        }
     }
 
     private var goalBinding: Binding<Double> {

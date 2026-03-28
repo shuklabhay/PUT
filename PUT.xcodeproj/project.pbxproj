@@ -8,9 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		08054BA5483DBBD5673CB8F1 /* SharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC9D0351562F9D3144462A72 /* SharedConstants.swift */; };
-		0AB0C3CF2C8A8D2CA1BCEF77 /* WidgetEditCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29047621075309E3B5D7A81E /* WidgetEditCommand.swift */; };
 		15C787F830C480A35DF34435 /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620F6907CEB0E6DF87953D89 /* EditorModel.swift */; };
 		1A93422D1F471F949414FE5C /* WorthProgressCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */; };
+		2C0080E23F48A89B92BA32B1 /* QuickAddValueIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BAA969EB09459180B1774D /* QuickAddValueIntent.swift */; };
 		3372DCD151040C8A41F9405B /* WorthProgressCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */; };
 		3768D631A45E48A721F87A92 /* SharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC9D0351562F9D3144462A72 /* SharedConstants.swift */; };
 		49F5561E9A7EF85041835738 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */; };
@@ -20,10 +20,7 @@
 		73EE2D1CE9E631BCCB0446FB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 15CCA7BA44C3B71C82A6379C /* Assets.xcassets */; };
 		74145EF4DA9CBC6777BF6A66 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */; };
 		8A0C161621D517BC93C88D07 /* PUTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183E02563FE4CE1294952E5E /* PUTApp.swift */; };
-		9C05CF43FC76F1F3517FB8BF /* WidgetEditCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29047621075309E3B5D7A81E /* WidgetEditCommand.swift */; };
-		9EC8E4593067D4C3D9642EF8 /* PUTWidgetConfigurationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA36D7C01B8F9E90751637 /* PUTWidgetConfigurationIntent.swift */; };
 		A3BE7A204B6C8D21A84F8786 /* PUTWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94240C01F24621E2C415F9A /* PUTWidget.swift */; };
-		B2633E6DDA9A18D516CCB564 /* PUTWidgetConfigurationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA36D7C01B8F9E90751637 /* PUTWidgetConfigurationIntent.swift */; };
 		B36CDE33F830CCAEFC070842 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5ACCB04777BA479892AA39 /* ContentView.swift */; };
 		C9DFA801CA9FD5A06BD0E6B9 /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE95D22516835055B1A695C /* WidgetCardView.swift */; };
 		DD25FE0D49C2D10AF779BC4C /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */; };
@@ -59,11 +56,10 @@
 		15CCA7BA44C3B71C82A6379C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		183E02563FE4CE1294952E5E /* PUTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PUTApp.swift; sourceTree = "<group>"; };
 		2817E731978B35A13EC0A5FB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		29047621075309E3B5D7A81E /* WidgetEditCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetEditCommand.swift; sourceTree = "<group>"; };
 		57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorthProgressCalculator.swift; sourceTree = "<group>"; };
 		620F6907CEB0E6DF87953D89 /* EditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorModel.swift; sourceTree = "<group>"; };
 		7DE95D22516835055B1A695C /* WidgetCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCardView.swift; sourceTree = "<group>"; };
-		84EA36D7C01B8F9E90751637 /* PUTWidgetConfigurationIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PUTWidgetConfigurationIntent.swift; sourceTree = "<group>"; };
+		B4BAA969EB09459180B1774D /* QuickAddValueIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddValueIntent.swift; sourceTree = "<group>"; };
 		BA7C65E7A2B3409969DD2667 /* PUT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PUT.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
 		D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
@@ -91,7 +87,6 @@
 				FC9D0351562F9D3144462A72 /* SharedConstants.swift */,
 				BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */,
 				7DE95D22516835055B1A695C /* WidgetCardView.swift */,
-				29047621075309E3B5D7A81E /* WidgetEditCommand.swift */,
 				57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */,
 			);
 			name = Shared;
@@ -102,7 +97,6 @@
 			isa = PBXGroup;
 			children = (
 				F94240C01F24621E2C415F9A /* PUTWidget.swift */,
-				84EA36D7C01B8F9E90751637 /* PUTWidgetConfigurationIntent.swift */,
 			);
 			name = Widget;
 			path = Sources/Widget;
@@ -114,6 +108,7 @@
 				FC5ACCB04777BA479892AA39 /* ContentView.swift */,
 				620F6907CEB0E6DF87953D89 /* EditorModel.swift */,
 				183E02563FE4CE1294952E5E /* PUTApp.swift */,
+				B4BAA969EB09459180B1774D /* QuickAddValueIntent.swift */,
 			);
 			name = App;
 			path = Sources/App;
@@ -235,11 +230,9 @@
 				DD25FE0D49C2D10AF779BC4C /* Color+Hex.swift in Sources */,
 				FEA155F8786F5539F082F6B3 /* Models.swift in Sources */,
 				A3BE7A204B6C8D21A84F8786 /* PUTWidget.swift in Sources */,
-				9EC8E4593067D4C3D9642EF8 /* PUTWidgetConfigurationIntent.swift in Sources */,
 				3768D631A45E48A721F87A92 /* SharedConstants.swift in Sources */,
 				74145EF4DA9CBC6777BF6A66 /* SharedStore.swift in Sources */,
 				C9DFA801CA9FD5A06BD0E6B9 /* WidgetCardView.swift in Sources */,
-				0AB0C3CF2C8A8D2CA1BCEF77 /* WidgetEditCommand.swift in Sources */,
 				1A93422D1F471F949414FE5C /* WorthProgressCalculator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -253,11 +246,10 @@
 				15C787F830C480A35DF34435 /* EditorModel.swift in Sources */,
 				E3607371AA8C05A559933E2B /* Models.swift in Sources */,
 				8A0C161621D517BC93C88D07 /* PUTApp.swift in Sources */,
-				B2633E6DDA9A18D516CCB564 /* PUTWidgetConfigurationIntent.swift in Sources */,
+				2C0080E23F48A89B92BA32B1 /* QuickAddValueIntent.swift in Sources */,
 				08054BA5483DBBD5673CB8F1 /* SharedConstants.swift in Sources */,
 				6A8BB2A8C536E5A5002BD930 /* SharedStore.swift in Sources */,
 				6D82F3A7BBABA13715776DCC /* WidgetCardView.swift in Sources */,
-				9C05CF43FC76F1F3517FB8BF /* WidgetEditCommand.swift in Sources */,
 				3372DCD151040C8A41F9405B /* WorthProgressCalculator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

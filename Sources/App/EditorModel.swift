@@ -81,6 +81,14 @@ final class EditorModel {
         persistIfValid()
     }
 
+    func reloadFromStore() -> Void {
+        let nextState: DashboardState = store.load(persistInitialState: false, shouldReloadWidgetOnCreate: false)
+        if nextState != state {
+            state = nextState
+            validationMessage = nil
+        }
+    }
+
     private func mutateSource(id: UUID, update: (inout WorthSource) -> Void) -> Void {
         guard let index: Int = state.sources.firstIndex(where: { source in
             source.id == id

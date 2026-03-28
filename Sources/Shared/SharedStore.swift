@@ -6,12 +6,21 @@ struct SharedStore: @unchecked Sendable {
     static let shared: SharedStore = SharedStore()
 
     private let fileURL: URL
+    private let legacyFileURL: URL
 
-    init(fileURL: URL = SharedConstants.storageDirectoryURL.appending(path: SharedConstants.dashboardFileName)) {
+    init(
+        fileURL: URL = SharedConstants.storageDirectoryURL.appending(path: SharedConstants.dashboardFileName),
+        legacyFileURL: URL = SharedConstants.legacyStorageDirectoryURL.appending(path: SharedConstants.dashboardFileName),
+    ) {
         self.fileURL = fileURL
+        self.legacyFileURL = legacyFileURL
     }
 
     func load(persistInitialState: Bool = true, shouldReloadWidgetOnCreate: Bool = true) -> DashboardState {
+        if !FileManager.default.fileExists(atPath: fileURL.path), let migratedState: DashboardState = migratedLegacyState() {
+            return save(migratedState, shouldReloadWidget: shouldReloadWidgetOnCreate)
+        }
+
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
             let initial: DashboardState = DashboardState.initial
             if persistInitialState {
@@ -36,7 +45,7 @@ struct SharedStore: @unchecked Sendable {
 
     @discardableResult
     func save(_ state: DashboardState, shouldReloadWidget: Bool = true) -> DashboardState {
-        var nextState: DashboardState = normalizedStateForPersistence(state)
+        var nextState: DashboardState = state
         nextState.updatedAt = Date()
 
         do {
@@ -44,6 +53,12 @@ struct SharedStore: @unchecked Sendable {
             try JSONEncoder().encode(nextState).write(to: fileURL, options: [.atomic])
             clearQuarantineAttribute(at: SharedConstants.storageDirectoryURL)
             clearQuarantineAttribute(at: fileURL)
+            DistributedNotificationCenter.default().postNotificationName(
+                Notification.Name(SharedConstants.dashboardDidChangeNotificationName),
+                object: nil,
+                userInfo: nil,
+                options: [.deliverImmediately]
+            )
             if shouldReloadWidget {
                 WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
                 WidgetCenter.shared.reloadAllTimelines()
@@ -54,92 +69,16 @@ struct SharedStore: @unchecked Sendable {
         }
     }
 
-    @discardableResult
-    func applyWidgetEditCommand(_ command: WidgetEditCommand) -> DashboardState {
-        let calendar: Calendar = .current
-        var nextState: DashboardState = load(persistInitialState: false)
-        var nextSyncState: WidgetSyncState = normalizedWidgetSyncState(for: nextState)
-        var didChange: Bool = false
-        let nextSettingsDigest: String = WidgetConfigurationDigester.settingsDigest(
-            goal: command.goal,
-            startDate: command.startDate,
-            endDate: command.endDate,
-            calendar: calendar,
-        )
-
-        if nextSyncState.settingsDigest != nextSettingsDigest {
-            let normalizedStartDate: Date = calendar.startOfDay(for: command.startDate)
-            let normalizedEndDate: Date = calendar.startOfDay(for: command.endDate)
-            if command.goal > 0 {
-                nextState.netWorthGoal = command.goal
-            }
-            if normalizedEndDate > normalizedStartDate {
-                nextState.customRangeStart = normalizedStartDate
-                nextState.customRangeEnd = normalizedEndDate
-            }
-            nextSyncState.settingsDigest = nextSettingsDigest
-            didChange = true
+    private func migratedLegacyState() -> DashboardState? {
+        guard
+            FileManager.default.fileExists(atPath: legacyFileURL.path),
+            let data: Data = try? Data(contentsOf: legacyFileURL),
+            let state: DashboardState = try? JSONDecoder().decode(DashboardState.self, from: data)
+        else {
+            return nil
         }
 
-        for slotValue in command.quickAddSlots.sorted(by: { left, right in
-            left.slotIndex < right.slotIndex
-        }) {
-            guard nextSyncState.quickAddDigestsBySlot.indices.contains(slotValue.slotIndex) else {
-                continue
-            }
-
-            if let draft: WidgetQuickAddDraft = slotValue.sanitizedDraft {
-                let nextQuickAddDigest: String = WidgetConfigurationDigester.quickAddDigest(for: draft)
-                if nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex] != nextQuickAddDigest {
-                    nextState.sources.append(
-                        WorthSource(
-                            id: UUID(),
-                            name: draft.name,
-                            amount: draft.amount,
-                            colorHex: SharedConstants.defaultSourceColorHex(for: nextState.sources.count),
-                            sortOrder: nextState.sources.count,
-                        )
-                    )
-                    nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex] = nextQuickAddDigest
-                    didChange = true
-                }
-            } else if !nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex].isEmpty {
-                nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex] = ""
-                didChange = true
-            }
-        }
-
-        if nextState.widgetSyncState != nextSyncState {
-            nextState.widgetSyncState = nextSyncState
-            didChange = true
-        }
-
-        if didChange {
-            return save(nextState, shouldReloadWidget: false)
-        }
-
-        return nextState
-    }
-
-    private func normalizedWidgetSyncState(for state: DashboardState) -> WidgetSyncState {
-        var nextSyncState: WidgetSyncState = state.widgetSyncState ?? WidgetSyncState.initial
-        if nextSyncState.quickAddDigestsBySlot.count != SharedConstants.widgetQuickAddSlotCount {
-            nextSyncState.quickAddDigestsBySlot = Array(repeating: "", count: SharedConstants.widgetQuickAddSlotCount)
-        }
-        return nextSyncState
-    }
-
-    private func normalizedStateForPersistence(_ state: DashboardState) -> DashboardState {
-        var nextState: DashboardState = state
-        var nextSyncState: WidgetSyncState = normalizedWidgetSyncState(for: nextState)
-        nextSyncState.settingsDigest = WidgetConfigurationDigester.settingsDigest(
-            goal: nextState.netWorthGoal,
-            startDate: nextState.customRangeStart,
-            endDate: nextState.customRangeEnd,
-            calendar: .current,
-        )
-        nextState.widgetSyncState = nextSyncState
-        return nextState
+        return state
     }
 
     private func clearQuarantineAttribute(at url: URL) {
