@@ -6,7 +6,7 @@ struct PUTApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .frame(minWidth: 960, minHeight: 560)
+                .frame(minWidth: 790, minHeight: 360)
                 .onOpenURL { _ in
                     NSApp.activate(ignoringOtherApps: true)
                 }

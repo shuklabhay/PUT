@@ -71,6 +71,11 @@ final class EditorModel {
         persistIfValid()
     }
 
+    func jumpStartDateToToday() -> Void {
+        state.customRangeStart = Calendar.current.startOfDay(for: Date())
+        persistIfValid()
+    }
+
     func updateEndDate(_ date: Date) -> Void {
         state.customRangeEnd = date
         persistIfValid()

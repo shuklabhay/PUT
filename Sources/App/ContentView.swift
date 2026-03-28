@@ -4,54 +4,54 @@ struct ContentView: View {
     @State private var model: EditorModel = EditorModel()
 
     var body: some View {
-        HStack(alignment: .top, spacing: 24) {
+        HStack(alignment: .top, spacing: 18) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Goal")
-                            .font(.headline)
-
+                VStack(alignment: .leading, spacing: 18) {
+                    LabeledEditorSection(title: "Goal") {
                         TextField("0", value: goalBinding, format: .number.precision(.fractionLength(0 ... 2)))
                             .textFieldStyle(.roundedBorder)
                     }
 
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Value Items")
-                            .font(.headline)
+                    LabeledEditorSection(title: "Value Items") {
+                        VStack(alignment: .leading, spacing: 10) {
+                            ForEach(model.state.sources) { source in
+                                HStack(alignment: .center, spacing: 10) {
+                                    TextField("Source", text: nameBinding(for: source.id))
+                                        .textFieldStyle(.roundedBorder)
 
-                        ForEach(model.state.sources) { source in
-                            HStack(alignment: .center, spacing: 12) {
-                                TextField("Source", text: nameBinding(for: source.id))
-                                    .textFieldStyle(.roundedBorder)
+                                    TextField("0", value: amountBinding(for: source.id), format: .number.precision(.fractionLength(0 ... 2)))
+                                        .textFieldStyle(.roundedBorder)
+                                        .frame(width: 112)
 
-                                TextField("0", value: amountBinding(for: source.id), format: .number.precision(.fractionLength(0 ... 2)))
-                                    .textFieldStyle(.roundedBorder)
-                                    .frame(width: 120)
+                                    ColorPicker("", selection: colorBinding(for: source.id), supportsOpacity: false)
+                                        .labelsHidden()
+                                        .frame(width: 32)
 
-                                ColorPicker("", selection: colorBinding(for: source.id), supportsOpacity: false)
-                                    .labelsHidden()
-                                    .frame(width: 36)
-
-                                Button {
-                                    model.removeSource(id: source.id)
-                                } label: {
-                                    Image(systemName: "trash")
+                                    Button {
+                                        model.removeSource(id: source.id)
+                                    } label: {
+                                        Image(systemName: "trash")
+                                    }
+                                    .buttonStyle(.borderless)
                                 }
-                                .buttonStyle(.borderless)
                             }
-                        }
 
-                        Button("Add Value Item") {
-                            model.addSource()
+                            Button("Add Value Item") {
+                                model.addSource()
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
                         }
                     }
 
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Time Progress")
-                            .font(.headline)
+                    LabeledEditorSection(title: "Time Progress") {
+                        VStack(alignment: .leading, spacing: 10) {
+                            DateFieldRow(title: "Start", selection: startDateBinding, showsTodayButton: true) {
+                                model.jumpStartDateToToday()
+                            }
 
-                        DatePicker("Start", selection: startDateBinding, displayedComponents: .date)
-                        DatePicker("End", selection: endDateBinding, displayedComponents: .date)
+                            DateFieldRow(title: "End", selection: endDateBinding, showsTodayButton: false) { }
+                        }
                     }
 
                     if let validationMessage: String = model.validationMessage {
@@ -60,20 +60,26 @@ struct ContentView: View {
                             .foregroundStyle(.red)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(24)
+                .frame(width: 360, alignment: .leading)
+                .padding(18)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(Color(nsColor: .windowBackgroundColor))
+            .scrollIndicators(.hidden)
+            .frame(width: 396)
+            .frame(maxHeight: .infinity, alignment: .topLeading)
+            .background(
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(Color.black.opacity(0.05))
+            )
 
             WidgetCardView(snapshot: model.snapshot)
-                .frame(width: 380, height: 140)
+                .frame(width: 340, height: 128)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
                 .shadow(color: Color.black.opacity(0.08), radius: 18, x: 0, y: 10)
-                .padding(.top, 24)
-                .padding(.trailing, 24)
+                .padding(.top, 8)
         }
+        .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 
     private var goalBinding: Binding<Double> {
@@ -146,5 +152,47 @@ struct ContentView: View {
                 model.updateSourceColor(id: sourceID, color: color)
             }
         )
+    }
+}
+
+private struct LabeledEditorSection<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.headline)
+
+            content()
+        }
+    }
+}
+
+private struct DateFieldRow: View {
+    let title: String
+    let selection: Binding<Date>
+    let showsTodayButton: Bool
+    let onTodayTap: () -> Void
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Text(title)
+                .font(.subheadline)
+                .frame(width: 36, alignment: .leading)
+
+            DatePicker("", selection: selection, displayedComponents: .date)
+                .labelsHidden()
+                .datePickerStyle(FieldDatePickerStyle())
+                .controlSize(.small)
+
+            if showsTodayButton {
+                Button("Today") {
+                    onTodayTap()
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+        }
     }
 }

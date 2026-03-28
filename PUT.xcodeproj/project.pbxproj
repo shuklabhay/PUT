@@ -16,6 +16,7 @@
 		6561BB3FDF94A36172C8862A /* PUTWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E068FEB570B42916B3F711F0 /* PUTWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6A8BB2A8C536E5A5002BD930 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */; };
 		6D82F3A7BBABA13715776DCC /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE95D22516835055B1A695C /* WidgetCardView.swift */; };
+		73EE2D1CE9E631BCCB0446FB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 15CCA7BA44C3B71C82A6379C /* Assets.xcassets */; };
 		74145EF4DA9CBC6777BF6A66 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */; };
 		8A0C161621D517BC93C88D07 /* PUTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183E02563FE4CE1294952E5E /* PUTApp.swift */; };
 		A3BE7A204B6C8D21A84F8786 /* PUTWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94240C01F24621E2C415F9A /* PUTWidget.swift */; };
@@ -51,6 +52,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		15CCA7BA44C3B71C82A6379C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		183E02563FE4CE1294952E5E /* PUTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PUTApp.swift; sourceTree = "<group>"; };
 		2817E731978B35A13EC0A5FB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorthProgressCalculator.swift; sourceTree = "<group>"; };
@@ -69,12 +71,10 @@
 		46FD2B02A04C4F7C65E08D18 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				FC5ACCB04777BA479892AA39 /* ContentView.swift */,
-				620F6907CEB0E6DF87953D89 /* EditorModel.swift */,
-				183E02563FE4CE1294952E5E /* PUTApp.swift */,
+				15CCA7BA44C3B71C82A6379C /* Assets.xcassets */,
 			);
 			name = App;
-			path = Sources/App;
+			path = Resources/App;
 			sourceTree = "<group>";
 		};
 		515C93112FD4414D39B98702 /* Shared */ = {
@@ -100,10 +100,22 @@
 			path = Sources/Widget;
 			sourceTree = "<group>";
 		};
+		B97A52E7562AF7E3A0FB149C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FC5ACCB04777BA479892AA39 /* ContentView.swift */,
+				620F6907CEB0E6DF87953D89 /* EditorModel.swift */,
+				183E02563FE4CE1294952E5E /* PUTApp.swift */,
+			);
+			name = App;
+			path = Sources/App;
+			sourceTree = "<group>";
+		};
 		EF79D82CAEE4F2AEF14FFA1E = {
 			isa = PBXGroup;
 			children = (
 				46FD2B02A04C4F7C65E08D18 /* App */,
+				B97A52E7562AF7E3A0FB149C /* App */,
 				515C93112FD4414D39B98702 /* Shared */,
 				5E57E7BF1A95A1D9C5F337F0 /* Widget */,
 				F1691F6B2DCB44D34D30B1B3 /* Products */,
@@ -127,6 +139,7 @@
 			buildConfigurationList = 49EAF2D1A3EA1DF211FA0C15 /* Build configuration list for PBXNativeTarget "PUT" */;
 			buildPhases = (
 				B2F394782BDB9A06372F16AE /* Sources */,
+				73468A81F78619E1EE1499FD /* Resources */,
 				46A538C392799A14C51C2C8D /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -194,6 +207,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		73468A81F78619E1EE1499FD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73EE2D1CE9E631BCCB0446FB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		60CA3FD1B3AB429603B8FA6C /* Sources */ = {
@@ -379,7 +403,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = local.put.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = local.put.app.widget;
 				PRODUCT_NAME = PUTWidgetExtension;
 				SDKROOT = macosx;
 			};
@@ -440,7 +464,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = local.put.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = local.put.app.widget;
 				PRODUCT_NAME = PUTWidgetExtension;
 				SDKROOT = macosx;
 			};

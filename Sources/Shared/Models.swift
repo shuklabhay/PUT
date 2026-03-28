@@ -20,8 +20,6 @@ struct DashboardState: Codable, Equatable {
             netWorthGoal: 100_000,
             sources: [
                 WorthSource(id: UUID(), name: "Cash", amount: 25_000, colorHex: "34C759", sortOrder: 0),
-                WorthSource(id: UUID(), name: "Brokerage", amount: 15_000, colorHex: "0A84FF", sortOrder: 1),
-                WorthSource(id: UUID(), name: "Retirement", amount: 10_000, colorHex: "FF9500", sortOrder: 2),
             ],
             customRangeStart: Calendar.current.startOfDay(for: Date()),
             customRangeEnd: Calendar.current.date(byAdding: .day, value: 90, to: Calendar.current.startOfDay(for: Date())) ?? Date(),

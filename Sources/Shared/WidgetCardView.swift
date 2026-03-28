@@ -4,20 +4,20 @@ struct WidgetCardView: View {
     let snapshot: WidgetSnapshot
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 9) {
             LabeledBar(title: "Value") {
                 SegmentedThinBar(segments: snapshot.valueSegments)
             }
 
             LabeledBar(title: "Year Progress") {
-                ProgressThinBar(progress: snapshot.yearProgress, fillColor: Color.black.opacity(0.9))
+                ProgressThinBar(progress: snapshot.yearProgress, fillColor: Color(hex: "1F2937"))
             }
 
             LabeledBar(title: "Time Progress") {
-                ProgressThinBar(progress: snapshot.timeProgress, fillColor: Color.black.opacity(0.75))
+                ProgressThinBar(progress: snapshot.timeProgress, fillColor: Color(hex: "0F8B8D"))
             }
         }
-        .padding(16)
+        .padding(14)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Color.white)
     }
@@ -28,14 +28,14 @@ private struct LabeledBar<Bar: View>: View {
     @ViewBuilder let bar: () -> Bar
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 3) {
             Text(title)
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(Color.black.opacity(0.8))
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             bar()
-                .frame(height: 7)
+                .frame(height: 6)
         }
     }
 }
