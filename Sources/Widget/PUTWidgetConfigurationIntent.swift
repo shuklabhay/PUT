@@ -6,7 +6,6 @@ struct PUTWidgetConfigurationIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "PUT Settings"
     static var parameterSummary: some ParameterSummary {
         Summary("Update PUT") {
-            \.$goal
             \.$quickAddName1
             \.$quickAddAmount1
             \.$quickAddName2
@@ -19,9 +18,6 @@ struct PUTWidgetConfigurationIntent: WidgetConfigurationIntent {
             \.$quickAddAmount5
         }
     }
-
-    @Parameter(title: "Goal", default: 0, controlStyle: .field)
-    var goal: Double
 
     @Parameter(title: "Quick Add 1 Name", default: "")
     var quickAddName1: String
@@ -57,7 +53,7 @@ struct PUTWidgetConfigurationIntent: WidgetConfigurationIntent {
         let state: DashboardState = SharedStore.shared.load(persistInitialState: false)
         return WidgetEditCommand(
             endDate: state.customRangeEnd,
-            goal: goal,
+            goal: state.netWorthGoal,
             quickAddSlots: [
                 WidgetQuickAddSlotValue(amount: quickAddAmount1, name: quickAddName1, slotIndex: 0),
                 WidgetQuickAddSlotValue(amount: quickAddAmount2, name: quickAddName2, slotIndex: 1),

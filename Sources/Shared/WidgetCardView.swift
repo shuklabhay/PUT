@@ -20,7 +20,7 @@ struct WidgetCardView: View {
                     }
 
                     LabeledBar(title: "Goal Progress") {
-                        ProgressThinBar(progress: snapshot.timeProgress, fillColor: Color(hex: "0F8B8D"))
+                        ProgressThinBar(progress: snapshot.timeProgress, fillColor: Color(hex: "0A84FF"))
                     }
                 }
 

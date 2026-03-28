@@ -46,6 +46,7 @@ struct SharedStore: @unchecked Sendable {
             clearQuarantineAttribute(at: fileURL)
             if shouldReloadWidget {
                 WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
+                WidgetCenter.shared.reloadAllTimelines()
             }
             return nextState
         } catch {

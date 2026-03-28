@@ -11,13 +11,8 @@ struct PUTProvider: AppIntentTimelineProvider {
     typealias Intent = PUTWidgetConfigurationIntent
 
     func recommendations() -> [AppIntentRecommendation<PUTWidgetConfigurationIntent>] {
-        var intent: PUTWidgetConfigurationIntent = PUTWidgetConfigurationIntent()
-        let state: DashboardState = SharedStore.shared.load(persistInitialState: false)
-
-        intent.goal = state.netWorthGoal
-
         return [
-            AppIntentRecommendation(intent: intent, description: "Current PUT"),
+            AppIntentRecommendation(intent: PUTWidgetConfigurationIntent(), description: "Current PUT"),
         ]
     }
 

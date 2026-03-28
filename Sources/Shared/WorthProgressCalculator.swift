@@ -11,7 +11,7 @@ enum WorthProgressCalculator {
             valueProgress: valueProgress,
             valueSegments: valueSegments(sources: state.sources, totalValue: totalValue, goal: state.netWorthGoal, valueProgress: valueProgress),
             yearProgress: yearProgress(now: now, calendar: calendar),
-            timeProgress: timeProgress(start: state.customRangeStart, end: state.customRangeEnd, now: now),
+            timeProgress: timeProgress(start: state.customRangeStart, end: state.customRangeEnd, now: now, calendar: calendar),
         )
     }
 
@@ -28,8 +28,28 @@ enum WorthProgressCalculator {
         return intervalProgress(start: yearStart, end: nextYearStart, now: now)
     }
 
-    static func timeProgress(start: Date, end: Date, now: Date) -> Double {
-        intervalProgress(start: start, end: end, now: now)
+    static func timeProgress(start: Date, end: Date, now: Date, calendar: Calendar) -> Double {
+        let normalizedStart: Date = calendar.startOfDay(for: start)
+        let normalizedEnd: Date = calendar.startOfDay(for: end)
+        let normalizedNow: Date = calendar.startOfDay(for: now)
+
+        guard normalizedEnd >= normalizedStart else {
+            return 0
+        }
+        if normalizedNow < normalizedStart {
+            return 0
+        }
+        if normalizedNow >= normalizedEnd {
+            return 1
+        }
+
+        let totalDayCount: Int = (calendar.dateComponents([.day], from: normalizedStart, to: normalizedEnd).day ?? 0) + 1
+        let elapsedDayCount: Int = (calendar.dateComponents([.day], from: normalizedStart, to: normalizedNow).day ?? 0) + 1
+        guard totalDayCount > 0 else {
+            return 0
+        }
+
+        return min(max(Double(elapsedDayCount) / Double(totalDayCount), 0), 1)
     }
 
     private static func intervalProgress(start: Date, end: Date, now: Date) -> Double {
