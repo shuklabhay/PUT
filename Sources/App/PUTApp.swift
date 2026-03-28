@@ -3,6 +3,10 @@ import SwiftUI
 
 @main
 struct PUTApp: App {
+    init() {
+        SharedStore.shared.reloadWidgetTimelines()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
@@ -10,6 +14,7 @@ struct PUTApp: App {
                 .preferredColorScheme(.light)
                 .onOpenURL { _ in
                     NSApp.activate(ignoringOtherApps: true)
+                    SharedStore.shared.reloadWidgetTimelines()
                 }
         }
         .defaultSize(width: 792, height: 420)

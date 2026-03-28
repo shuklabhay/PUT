@@ -69,6 +69,17 @@ struct SharedStore: @unchecked Sendable {
         }
     }
 
+    func reloadWidgetTimelines() -> Void {
+        DistributedNotificationCenter.default().postNotificationName(
+            Notification.Name(SharedConstants.dashboardDidChangeNotificationName),
+            object: nil,
+            userInfo: nil,
+            options: [.deliverImmediately]
+        )
+        WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     private func migratedLegacyState() -> DashboardState? {
         guard
             FileManager.default.fileExists(atPath: legacyFileURL.path),

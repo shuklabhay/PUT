@@ -84,8 +84,12 @@ struct ContentView: View {
         }
         .padding(20)
         .background(Color(hex: "F4F5F7"))
+        .task {
+            SharedStore.shared.reloadWidgetTimelines()
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.reloadFromStore()
+            SharedStore.shared.reloadWidgetTimelines()
         }
         .onReceive(DistributedNotificationCenter.default().publisher(for: Notification.Name(SharedConstants.dashboardDidChangeNotificationName))) { _ in
             model.reloadFromStore()
