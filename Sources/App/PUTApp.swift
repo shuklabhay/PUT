@@ -6,13 +6,13 @@ struct PUTApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .frame(width: 792, height: 356, alignment: .topLeading)
+                .frame(width: 792, height: 420, alignment: .topLeading)
                 .preferredColorScheme(.light)
                 .onOpenURL { _ in
                     NSApp.activate(ignoringOtherApps: true)
                 }
         }
-        .defaultSize(width: 792, height: 356)
+        .defaultSize(width: 792, height: 420)
         .windowResizability(.contentSize)
         .windowStyle(.hiddenTitleBar)
     }

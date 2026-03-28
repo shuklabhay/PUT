@@ -2,13 +2,16 @@ import Foundation
 
 enum SharedConstants {
     static let dashboardFileName: String = "dashboard_state.json"
-    static let storageDirectoryName: String = "PUTData"
+    static let storageDirectoryName: String = "PUTSharedData"
     static let widgetQuickAddSlotCount: Int = 5
     static let widgetKind: String = "PUTWidget"
 
     static var storageDirectoryURL: URL {
-        FileManager.default.homeDirectoryForCurrentUser
-            .appending(path: "Downloads", directoryHint: .isDirectory)
+        guard let downloadsURL: URL = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first else {
+            preconditionFailure("Unable to resolve the shared Downloads directory.")
+        }
+
+        return downloadsURL
             .appending(path: storageDirectoryName, directoryHint: .isDirectory)
     }
 

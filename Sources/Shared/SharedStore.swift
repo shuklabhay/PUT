@@ -28,7 +28,7 @@ struct SharedStore: @unchecked Sendable {
 
     @discardableResult
     func save(_ state: DashboardState, shouldReloadWidget: Bool = true) -> DashboardState {
-        var nextState: DashboardState = state
+        var nextState: DashboardState = normalizedStateForPersistence(state)
         nextState.updatedAt = Date()
 
         do {
@@ -116,5 +116,18 @@ struct SharedStore: @unchecked Sendable {
             nextSyncState.quickAddDigestsBySlot = Array(repeating: "", count: SharedConstants.widgetQuickAddSlotCount)
         }
         return nextSyncState
+    }
+
+    private func normalizedStateForPersistence(_ state: DashboardState) -> DashboardState {
+        var nextState: DashboardState = state
+        var nextSyncState: WidgetSyncState = normalizedWidgetSyncState(for: nextState)
+        nextSyncState.settingsDigest = WidgetConfigurationDigester.settingsDigest(
+            goal: nextState.netWorthGoal,
+            startDate: nextState.customRangeStart,
+            endDate: nextState.customRangeEnd,
+            calendar: .current,
+        )
+        nextState.widgetSyncState = nextSyncState
+        return nextState
     }
 }

@@ -66,7 +66,7 @@ struct ContentView: View {
                 .padding(20)
             }
             .scrollIndicators(.hidden)
-            .frame(width: 396, height: 316, alignment: .topLeading)
+            .frame(width: 396, alignment: .topLeading)
             .background(
                 RoundedRectangle(cornerRadius: 20)
                     .fill(Color.white)
