@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import WidgetKit
 
@@ -19,11 +20,18 @@ struct SharedStore: @unchecked Sendable {
             return initial
         }
 
-        do {
-            return try JSONDecoder().decode(DashboardState.self, from: Data(contentsOf: fileURL))
-        } catch {
-            preconditionFailure("Unable to decode dashboard state: \(error.localizedDescription)")
+        guard
+            let data: Data = try? Data(contentsOf: fileURL),
+            let state: DashboardState = try? JSONDecoder().decode(DashboardState.self, from: data)
+        else {
+            let initial: DashboardState = DashboardState.initial
+            if persistInitialState {
+                _ = save(initial, shouldReloadWidget: shouldReloadWidgetOnCreate)
+            }
+            return initial
         }
+
+        return state
     }
 
     @discardableResult
@@ -34,6 +42,8 @@ struct SharedStore: @unchecked Sendable {
         do {
             try FileManager.default.createDirectory(at: SharedConstants.storageDirectoryURL, withIntermediateDirectories: true)
             try JSONEncoder().encode(nextState).write(to: fileURL, options: [.atomic])
+            clearQuarantineAttribute(at: SharedConstants.storageDirectoryURL)
+            clearQuarantineAttribute(at: fileURL)
             if shouldReloadWidget {
                 WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
             }
@@ -129,5 +139,16 @@ struct SharedStore: @unchecked Sendable {
         )
         nextState.widgetSyncState = nextSyncState
         return nextState
+    }
+
+    private func clearQuarantineAttribute(at url: URL) {
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            return
+        }
+
+        let result: Int32 = removexattr(url.path, "com.apple.quarantine", 0)
+        if result == 0 || errno == ENOATTR || errno == EPERM {
+            return
+        }
     }
 }

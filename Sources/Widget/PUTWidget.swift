@@ -15,8 +15,6 @@ struct PUTProvider: AppIntentTimelineProvider {
         let state: DashboardState = SharedStore.shared.load(persistInitialState: false)
 
         intent.goal = state.netWorthGoal
-        intent.startDate = state.customRangeStart
-        intent.endDate = state.customRangeEnd
 
         return [
             AppIntentRecommendation(intent: intent, description: "Current PUT"),

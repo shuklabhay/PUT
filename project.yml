@@ -16,6 +16,7 @@ targets:
     sources:
       - path: Sources/App
       - path: Sources/Shared
+      - path: Sources/Widget/PUTWidgetConfigurationIntent.swift
       - path: Resources/App
     entitlements:
       path: Config/PUT.entitlements

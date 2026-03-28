@@ -23,6 +23,7 @@
 		9C05CF43FC76F1F3517FB8BF /* WidgetEditCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29047621075309E3B5D7A81E /* WidgetEditCommand.swift */; };
 		9EC8E4593067D4C3D9642EF8 /* PUTWidgetConfigurationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA36D7C01B8F9E90751637 /* PUTWidgetConfigurationIntent.swift */; };
 		A3BE7A204B6C8D21A84F8786 /* PUTWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94240C01F24621E2C415F9A /* PUTWidget.swift */; };
+		B2633E6DDA9A18D516CCB564 /* PUTWidgetConfigurationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA36D7C01B8F9E90751637 /* PUTWidgetConfigurationIntent.swift */; };
 		B36CDE33F830CCAEFC070842 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5ACCB04777BA479892AA39 /* ContentView.swift */; };
 		C9DFA801CA9FD5A06BD0E6B9 /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE95D22516835055B1A695C /* WidgetCardView.swift */; };
 		DD25FE0D49C2D10AF779BC4C /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */; };
@@ -252,6 +253,7 @@
 				15C787F830C480A35DF34435 /* EditorModel.swift in Sources */,
 				E3607371AA8C05A559933E2B /* Models.swift in Sources */,
 				8A0C161621D517BC93C88D07 /* PUTApp.swift in Sources */,
+				B2633E6DDA9A18D516CCB564 /* PUTWidgetConfigurationIntent.swift in Sources */,
 				08054BA5483DBBD5673CB8F1 /* SharedConstants.swift in Sources */,
 				6A8BB2A8C536E5A5002BD930 /* SharedStore.swift in Sources */,
 				6D82F3A7BBABA13715776DCC /* WidgetCardView.swift in Sources */,
