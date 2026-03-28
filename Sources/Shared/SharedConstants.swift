@@ -3,7 +3,7 @@ import Foundation
 enum SharedConstants {
     static let dashboardFileName: String = "dashboard_state.json"
     static let storageDirectoryName: String = "PUTSharedData"
-    static let widgetQuickAddSlotCount: Int = 5
+    static let widgetQuickAddSlotCount: Int = 1
     static let widgetKind: String = "PUTWidget"
 
     static var storageDirectoryURL: URL {
