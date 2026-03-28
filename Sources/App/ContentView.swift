@@ -9,7 +9,8 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     LabeledEditorSection(title: "Goal") {
                         TextField("0", value: goalBinding, format: .number.precision(.fractionLength(0 ... 2)))
-                            .textFieldStyle(.roundedBorder)
+                            .textFieldStyle(.plain)
+                            .modifier(EditorFieldModifier())
                     }
 
                     LabeledEditorSection(title: "Value Items") {
@@ -17,10 +18,12 @@ struct ContentView: View {
                             ForEach(model.state.sources) { source in
                                 HStack(alignment: .center, spacing: 10) {
                                     TextField("Source", text: nameBinding(for: source.id))
-                                        .textFieldStyle(.roundedBorder)
+                                        .textFieldStyle(.plain)
+                                        .modifier(EditorFieldModifier())
 
                                     TextField("0", value: amountBinding(for: source.id), format: .number.precision(.fractionLength(0 ... 2)))
-                                        .textFieldStyle(.roundedBorder)
+                                        .textFieldStyle(.plain)
+                                        .modifier(EditorFieldModifier())
                                         .frame(width: 112)
 
                                     ColorPicker("", selection: colorBinding(for: source.id), supportsOpacity: false)
@@ -39,8 +42,7 @@ struct ContentView: View {
                             Button("Add Value Item") {
                                 model.addSource()
                             }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
+                            .buttonStyle(SecondaryButtonStyle())
                         }
                     }
 
@@ -64,8 +66,7 @@ struct ContentView: View {
                 .padding(20)
             }
             .scrollIndicators(.hidden)
-            .frame(width: 396)
-            .frame(maxHeight: .infinity, alignment: .topLeading)
+            .frame(width: 396, height: 316, alignment: .topLeading)
             .background(
                 RoundedRectangle(cornerRadius: 20)
                     .fill(Color.white)
@@ -84,9 +85,8 @@ struct ContentView: View {
                 )
                 .padding(.top, 6)
         }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(nsColor: .controlBackgroundColor))
+        .padding(20)
+        .background(Color(hex: "F4F5F7"))
     }
 
     private var goalBinding: Binding<Double> {
@@ -169,7 +169,8 @@ private struct LabeledEditorSection<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.headline)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Color.black.opacity(0.78))
 
             content()
         }
@@ -191,15 +192,60 @@ private struct DateFieldRow: View {
             DatePicker("", selection: selection, displayedComponents: .date)
                 .labelsHidden()
                 .datePickerStyle(FieldDatePickerStyle())
-                .controlSize(.small)
+                .controlSize(.regular)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(Color.black.opacity(0.04))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(Color.black.opacity(0.08), lineWidth: 1)
+                )
 
             if showsTodayButton {
                 Button("Today") {
                     onTodayTap()
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .buttonStyle(SecondaryButtonStyle())
             }
         }
+    }
+}
+
+private struct EditorFieldModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(Color.black.opacity(0.82))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.black.opacity(0.04))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color.black.opacity(0.08), lineWidth: 1)
+            )
+    }
+}
+
+private struct SecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 13, weight: .medium))
+            .foregroundStyle(Color.black.opacity(configuration.isPressed ? 0.6 : 0.78))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.black.opacity(configuration.isPressed ? 0.08 : 0.04))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color.black.opacity(0.08), lineWidth: 1)
+            )
     }
 }
