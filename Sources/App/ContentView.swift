@@ -9,9 +9,7 @@ struct ContentView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     LabeledEditorSection(title: "Goal") {
-                        TextField("0", value: goalBinding, format: .number.precision(.fractionLength(0 ... 2)))
-                            .textFieldStyle(.plain)
-                            .modifier(EditorFieldModifier())
+                        LiveNumberField("0", value: goalBinding)
                     }
 
                     LabeledEditorSection(title: "Value Items") {
@@ -22,9 +20,7 @@ struct ContentView: View {
                                         .textFieldStyle(.plain)
                                         .modifier(EditorFieldModifier())
 
-                                    TextField("0", value: amountBinding(for: source.id), format: .number.precision(.fractionLength(0 ... 2)))
-                                        .textFieldStyle(.plain)
-                                        .modifier(EditorFieldModifier())
+                                    LiveNumberField("0", value: amountBinding(for: source.id))
                                         .frame(width: 112)
 
                                     ColorPicker("", selection: colorBinding(for: source.id), supportsOpacity: false)
@@ -166,6 +162,59 @@ struct ContentView: View {
                 model.updateSourceColor(id: sourceID, color: color)
             }
         )
+    }
+}
+
+private struct LiveNumberField: View {
+    let placeholder: String
+    let value: Binding<Double>
+
+    @FocusState private var isFocused: Bool
+    @State private var text: String
+
+    init(_ placeholder: String, value: Binding<Double>) {
+        self.placeholder = placeholder
+        self.value = value
+        _text = State(initialValue: Self.formattedText(for: value.wrappedValue))
+    }
+
+    var body: some View {
+        TextField(placeholder, text: $text)
+            .textFieldStyle(.plain)
+            .modifier(EditorFieldModifier())
+            .focused($isFocused)
+            .onChange(of: text) { _, nextText in
+                if let parsedValue: Double = Self.parsedValue(from: nextText) {
+                    value.wrappedValue = parsedValue
+                } else if nextText.isEmpty {
+                    value.wrappedValue = 0
+                }
+            }
+            .onChange(of: value.wrappedValue, initial: true) { _, nextValue in
+                let formattedText: String = Self.formattedText(for: nextValue)
+                if !isFocused, text != formattedText {
+                    text = formattedText
+                }
+            }
+            .onChange(of: isFocused) { _, nextIsFocused in
+                if !nextIsFocused {
+                    text = Self.formattedText(for: value.wrappedValue)
+                }
+            }
+    }
+
+    private static func formattedText(for value: Double) -> String {
+        let formatter: NumberFormatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.maximumFractionDigits = 2
+        return formatter.string(from: NSNumber(value: value)) ?? "0"
+    }
+
+    private static func parsedValue(from text: String) -> Double? {
+        let sanitizedText: String = text
+            .replacingOccurrences(of: ",", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return Double(sanitizedText)
     }
 }
 
