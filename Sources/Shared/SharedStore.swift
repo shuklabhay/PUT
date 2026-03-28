@@ -1,4 +1,3 @@
-import Darwin
 import Foundation
 import WidgetKit
 
@@ -6,18 +5,24 @@ struct SharedStore: @unchecked Sendable {
     static let shared: SharedStore = SharedStore()
 
     private let fileURL: URL
-    private let legacyFileURL: URL
+    private let legacyFileURLs: [URL]
 
     init(
-        fileURL: URL = SharedConstants.storageDirectoryURL.appending(path: SharedConstants.dashboardFileName),
-        legacyFileURL: URL = SharedConstants.legacyStorageDirectoryURL.appending(path: SharedConstants.dashboardFileName),
+        fileURL: URL = SharedConstants.storageFileURL,
+        legacyFileURLs: [URL] = [
+            SharedConstants.applicationSupportLegacyFileURL,
+            SharedConstants.downloadsLegacyFileURL,
+        ],
     ) {
         self.fileURL = fileURL
-        self.legacyFileURL = legacyFileURL
+        self.legacyFileURLs = legacyFileURLs
     }
 
     func load(persistInitialState: Bool = true, shouldReloadWidgetOnCreate: Bool = true) -> DashboardState {
         if !FileManager.default.fileExists(atPath: fileURL.path), let migratedState: DashboardState = migratedLegacyState() {
+            guard persistInitialState else {
+                return migratedState
+            }
             return save(migratedState, shouldReloadWidget: shouldReloadWidgetOnCreate)
         }
 
@@ -49,10 +54,8 @@ struct SharedStore: @unchecked Sendable {
         nextState.updatedAt = Date()
 
         do {
-            try FileManager.default.createDirectory(at: SharedConstants.storageDirectoryURL, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: SharedConstants.appGroupContainerURL, withIntermediateDirectories: true)
             try JSONEncoder().encode(nextState).write(to: fileURL, options: [.atomic])
-            clearQuarantineAttribute(at: SharedConstants.storageDirectoryURL)
-            clearQuarantineAttribute(at: fileURL)
             DistributedNotificationCenter.default().postNotificationName(
                 Notification.Name(SharedConstants.dashboardDidChangeNotificationName),
                 object: nil,
@@ -61,7 +64,6 @@ struct SharedStore: @unchecked Sendable {
             )
             if shouldReloadWidget {
                 WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
-                WidgetCenter.shared.reloadAllTimelines()
             }
             return nextState
         } catch {
@@ -69,37 +71,18 @@ struct SharedStore: @unchecked Sendable {
         }
     }
 
-    func reloadWidgetTimelines() -> Void {
-        DistributedNotificationCenter.default().postNotificationName(
-            Notification.Name(SharedConstants.dashboardDidChangeNotificationName),
-            object: nil,
-            userInfo: nil,
-            options: [.deliverImmediately]
-        )
-        WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
-        WidgetCenter.shared.reloadAllTimelines()
-    }
-
     private func migratedLegacyState() -> DashboardState? {
-        guard
-            FileManager.default.fileExists(atPath: legacyFileURL.path),
-            let data: Data = try? Data(contentsOf: legacyFileURL),
-            let state: DashboardState = try? JSONDecoder().decode(DashboardState.self, from: data)
-        else {
-            return nil
+        for legacyFileURL in legacyFileURLs where FileManager.default.fileExists(atPath: legacyFileURL.path) {
+            guard
+                let data: Data = try? Data(contentsOf: legacyFileURL),
+                let state: DashboardState = try? JSONDecoder().decode(DashboardState.self, from: data)
+            else {
+                continue
+            }
+
+            return state
         }
 
-        return state
-    }
-
-    private func clearQuarantineAttribute(at url: URL) {
-        guard FileManager.default.fileExists(atPath: url.path) else {
-            return
-        }
-
-        let result: Int32 = removexattr(url.path, "com.apple.quarantine", 0)
-        if result == 0 || errno == ENOATTR || errno == EPERM {
-            return
-        }
+        return nil
     }
 }

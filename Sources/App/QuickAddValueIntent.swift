@@ -7,7 +7,7 @@ struct QuickAddValueIntent: AppIntent {
     static let title: LocalizedStringResource = "Quick Add Value"
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Add \(\.$name) for \(\.$value)")
+        Summary("\(\.$value) from \(\.$name)")
     }
 
     @Parameter(title: "Name")
@@ -36,7 +36,7 @@ struct QuickAddValueIntent: AppIntent {
             )
         )
         _ = SharedStore.shared.save(state)
-        return .result(dialog: IntentDialog("Added \(trimmedName)."))
+        return .result(dialog: IntentDialog("Added \(value.formatted()) from \(trimmedName)."))
     }
 }
 

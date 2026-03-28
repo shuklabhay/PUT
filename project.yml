@@ -20,8 +20,8 @@ targets:
     entitlements:
       path: Config/PUT.entitlements
       properties:
-        com.apple.security.temporary-exception.files.home-relative-path.read-write:
-          - Library/Application Support/PUT/
+        com.apple.security.application-groups:
+          - group.local.put.shared
     info:
       path: Config/PUT-Info.plist
       properties:
@@ -51,8 +51,8 @@ targets:
     entitlements:
       path: Config/PUTWidget.entitlements
       properties:
-        com.apple.security.temporary-exception.files.home-relative-path.read-write:
-          - Library/Application Support/PUT/
+        com.apple.security.application-groups:
+          - group.local.put.shared
     info:
       path: Config/PUTWidget-Info.plist
       properties:

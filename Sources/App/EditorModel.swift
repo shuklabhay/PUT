@@ -8,6 +8,7 @@ final class EditorModel {
     var validationMessage: String?
 
     private let store: SharedStore
+    private var pendingSaveTask: Task<Void, Never>?
 
     init(store: SharedStore = .shared) {
         self.store = store
@@ -29,7 +30,7 @@ final class EditorModel {
                 sortOrder: state.sources.count,
             )
         )
-        persistIfValid()
+        persistIfValidImmediately()
     }
 
     func removeSource(id: UUID) -> Void {
@@ -37,51 +38,52 @@ final class EditorModel {
             source.id == id
         }
         normalizeSortOrder()
-        persistIfValid()
+        persistIfValidImmediately()
     }
 
     func updateGoal(_ goal: Double) -> Void {
         state.netWorthGoal = goal
-        persistIfValid()
+        schedulePersistIfValid()
     }
 
     func updateSourceName(id: UUID, name: String) -> Void {
         mutateSource(id: id) { source in
             source.name = name
         }
-        persistIfValid()
+        schedulePersistIfValid()
     }
 
     func updateSourceAmount(id: UUID, amount: Double) -> Void {
         mutateSource(id: id) { source in
             source.amount = amount
         }
-        persistIfValid()
+        schedulePersistIfValid()
     }
 
     func updateSourceColor(id: UUID, color: Color) -> Void {
         mutateSource(id: id) { source in
             source.colorHex = color.hexString()
         }
-        persistIfValid()
+        persistIfValidImmediately()
     }
 
     func updateStartDate(_ date: Date) -> Void {
         state.customRangeStart = date
-        persistIfValid()
+        persistIfValidImmediately()
     }
 
     func jumpStartDateToToday() -> Void {
         state.customRangeStart = Calendar.current.startOfDay(for: Date())
-        persistIfValid()
+        persistIfValidImmediately()
     }
 
     func updateEndDate(_ date: Date) -> Void {
         state.customRangeEnd = date
-        persistIfValid()
+        persistIfValidImmediately()
     }
 
     func reloadFromStore() -> Void {
+        pendingSaveTask?.cancel()
         let nextState: DashboardState = store.load(persistInitialState: false, shouldReloadWidgetOnCreate: false)
         if nextState != state {
             state = nextState
@@ -105,7 +107,20 @@ final class EditorModel {
         }
     }
 
-    private func persistIfValid() -> Void {
+    private func schedulePersistIfValid() -> Void {
+        pendingSaveTask?.cancel()
+        pendingSaveTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            guard !Task.isCancelled else {
+                return
+            }
+            persistIfValidImmediately()
+        }
+    }
+
+    private func persistIfValidImmediately() -> Void {
+        pendingSaveTask?.cancel()
+        pendingSaveTask = nil
         do {
             try validate(state)
             state = store.save(state)
