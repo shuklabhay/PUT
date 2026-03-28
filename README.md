@@ -1,6 +1,7 @@
 # PUT
 
-Money and Time Tracker app + Widget.
+Ever wanted to escape the Permanent Underclass? PUT (The **P**ermanent **U**nderclass **T**racker) application, widget, and Spotlight Action will ensure that you're always aware that time to escape the permanent underclass is slowly ticking away :)
+
 
 ## App
 
@@ -10,6 +11,6 @@ Money and Time Tracker app + Widget.
 
 ![PUT widget](docs/images/widget.png)
 
-## Spotlight Quick Add
+## Spotlight Action
 
 ![PUT Spotlight quick add](docs/images/quick-add.png)
