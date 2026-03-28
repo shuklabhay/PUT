@@ -4,7 +4,7 @@ struct ContentView: View {
     @State private var model: EditorModel = EditorModel()
 
     var body: some View {
-        HStack(alignment: .top, spacing: 18) {
+        HStack(alignment: .top, spacing: 16) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     LabeledEditorSection(title: "Goal") {
@@ -44,7 +44,7 @@ struct ContentView: View {
                         }
                     }
 
-                    LabeledEditorSection(title: "Time Progress") {
+                    LabeledEditorSection(title: "Goal Progress") {
                         VStack(alignment: .leading, spacing: 10) {
                             DateFieldRow(title: "Start", selection: startDateBinding, showsTodayButton: true) {
                                 model.jumpStartDateToToday()
@@ -61,25 +61,32 @@ struct ContentView: View {
                     }
                 }
                 .frame(width: 360, alignment: .leading)
-                .padding(18)
+                .padding(20)
             }
             .scrollIndicators(.hidden)
             .frame(width: 396)
             .frame(maxHeight: .infinity, alignment: .topLeading)
             .background(
                 RoundedRectangle(cornerRadius: 20)
-                    .fill(Color.black.opacity(0.05))
+                    .fill(Color.white)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(Color.black.opacity(0.08), lineWidth: 1)
             )
 
             WidgetCardView(snapshot: model.snapshot)
-                .frame(width: 340, height: 128)
+                .frame(width: 340, height: 132)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
-                .shadow(color: Color.black.opacity(0.08), radius: 18, x: 0, y: 10)
-                .padding(.top, 8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(Color.black.opacity(0.08), lineWidth: 1)
+                )
+                .padding(.top, 6)
         }
-        .padding(20)
+        .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(nsColor: .windowBackgroundColor))
+        .background(Color(nsColor: .controlBackgroundColor))
     }
 
     private var goalBinding: Binding<Double> {

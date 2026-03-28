@@ -10,10 +10,12 @@ struct SharedStore: @unchecked Sendable {
         self.fileURL = fileURL
     }
 
-    func load() -> DashboardState {
+    func load(persistInitialState: Bool = true, shouldReloadWidgetOnCreate: Bool = true) -> DashboardState {
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
             let initial: DashboardState = DashboardState.initial
-            save(initial)
+            if persistInitialState {
+                _ = save(initial, shouldReloadWidget: shouldReloadWidgetOnCreate)
+            }
             return initial
         }
 
@@ -25,17 +27,94 @@ struct SharedStore: @unchecked Sendable {
     }
 
     @discardableResult
-    func save(_ state: DashboardState) -> DashboardState {
+    func save(_ state: DashboardState, shouldReloadWidget: Bool = true) -> DashboardState {
         var nextState: DashboardState = state
         nextState.updatedAt = Date()
 
         do {
             try FileManager.default.createDirectory(at: SharedConstants.storageDirectoryURL, withIntermediateDirectories: true)
             try JSONEncoder().encode(nextState).write(to: fileURL, options: [.atomic])
-            WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
+            if shouldReloadWidget {
+                WidgetCenter.shared.reloadTimelines(ofKind: SharedConstants.widgetKind)
+            }
             return nextState
         } catch {
             preconditionFailure("Unable to encode dashboard state: \(error.localizedDescription)")
         }
+    }
+
+    @discardableResult
+    func applyWidgetEditCommand(_ command: WidgetEditCommand) -> DashboardState {
+        let calendar: Calendar = .current
+        var nextState: DashboardState = load(persistInitialState: false)
+        var nextSyncState: WidgetSyncState = normalizedWidgetSyncState(for: nextState)
+        var didChange: Bool = false
+        let nextSettingsDigest: String = WidgetConfigurationDigester.settingsDigest(
+            goal: command.goal,
+            startDate: command.startDate,
+            endDate: command.endDate,
+            calendar: calendar,
+        )
+
+        if nextSyncState.settingsDigest != nextSettingsDigest {
+            let normalizedStartDate: Date = calendar.startOfDay(for: command.startDate)
+            let normalizedEndDate: Date = calendar.startOfDay(for: command.endDate)
+            if command.goal > 0 {
+                nextState.netWorthGoal = command.goal
+            }
+            if normalizedEndDate > normalizedStartDate {
+                nextState.customRangeStart = normalizedStartDate
+                nextState.customRangeEnd = normalizedEndDate
+            }
+            nextSyncState.settingsDigest = nextSettingsDigest
+            didChange = true
+        }
+
+        for slotValue in command.quickAddSlots.sorted(by: { left, right in
+            left.slotIndex < right.slotIndex
+        }) {
+            guard nextSyncState.quickAddDigestsBySlot.indices.contains(slotValue.slotIndex) else {
+                continue
+            }
+
+            if let draft: WidgetQuickAddDraft = slotValue.sanitizedDraft {
+                let nextQuickAddDigest: String = WidgetConfigurationDigester.quickAddDigest(for: draft)
+                if nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex] != nextQuickAddDigest {
+                    nextState.sources.append(
+                        WorthSource(
+                            id: UUID(),
+                            name: draft.name,
+                            amount: draft.amount,
+                            colorHex: SharedConstants.defaultSourceColorHex(for: nextState.sources.count),
+                            sortOrder: nextState.sources.count,
+                        )
+                    )
+                    nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex] = nextQuickAddDigest
+                    didChange = true
+                }
+            } else if !nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex].isEmpty {
+                nextSyncState.quickAddDigestsBySlot[slotValue.slotIndex] = ""
+                didChange = true
+            }
+        }
+
+        if nextState.widgetSyncState != nextSyncState {
+            nextState.widgetSyncState = nextSyncState
+            didChange = true
+        }
+
+        if didChange {
+            return save(nextState, shouldReloadWidget: false)
+        }
+
+        return nextState
+    }
+
+    private func normalizedWidgetSyncState(for state: DashboardState) -> WidgetSyncState {
+        var nextSyncState: WidgetSyncState = state.widgetSyncState ?? WidgetSyncState.initial
+        if nextSyncState.quickAddDigestsBySlot.count != SharedConstants.widgetQuickAddSlotCount {
+            nextSyncState.quickAddDigestsBySlot = Array(repeating: "", count: SharedConstants.widgetQuickAddSlotCount)
+        }
+        return nextSyncState
     }
 }

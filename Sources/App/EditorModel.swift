@@ -124,7 +124,7 @@ final class EditorModel {
     }
 
     private func defaultColorHex(index: Int) -> String {
-        ["34C759", "0A84FF", "FF9500", "FF2D55", "AF52DE", "64D2FF"][index % 6]
+        SharedConstants.defaultSourceColorHex(for: index)
     }
 }
 

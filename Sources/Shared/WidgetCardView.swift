@@ -4,22 +4,32 @@ struct WidgetCardView: View {
     let snapshot: WidgetSnapshot
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            LabeledBar(title: "Value") {
-                SegmentedThinBar(segments: snapshot.valueSegments)
-            }
+        ZStack {
+            Color.white
 
-            LabeledBar(title: "Year Progress") {
-                ProgressThinBar(progress: snapshot.yearProgress, fillColor: Color(hex: "1F2937"))
-            }
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
 
-            LabeledBar(title: "Time Progress") {
-                ProgressThinBar(progress: snapshot.timeProgress, fillColor: Color(hex: "0F8B8D"))
+                VStack(alignment: .leading, spacing: 14) {
+                    LabeledBar(title: "Value") {
+                        SegmentedThinBar(segments: snapshot.valueSegments)
+                    }
+
+                    LabeledBar(title: "Year Progress") {
+                        ProgressThinBar(progress: snapshot.yearProgress, fillColor: Color(hex: "1F2937"))
+                    }
+
+                    LabeledBar(title: "Goal Progress") {
+                        ProgressThinBar(progress: snapshot.timeProgress, fillColor: Color(hex: "0F8B8D"))
+                    }
+                }
+
+                Spacer(minLength: 0)
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
 }
 
@@ -28,11 +38,13 @@ private struct LabeledBar<Bar: View>: View {
     @ViewBuilder let bar: () -> Bar
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(Color.black.opacity(0.8))
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .lineLimit(1)
+                .unredacted()
 
             bar()
                 .frame(height: 6)

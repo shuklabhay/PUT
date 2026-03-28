@@ -8,12 +8,25 @@ struct WorthSource: Codable, Equatable, Identifiable {
     var sortOrder: Int
 }
 
+struct WidgetSyncState: Codable, Equatable {
+    var quickAddDigestsBySlot: [String]
+    var settingsDigest: String?
+
+    static var initial: WidgetSyncState {
+        WidgetSyncState(
+            quickAddDigestsBySlot: Array(repeating: "", count: SharedConstants.widgetQuickAddSlotCount),
+            settingsDigest: nil,
+        )
+    }
+}
+
 struct DashboardState: Codable, Equatable {
     var netWorthGoal: Double
     var sources: [WorthSource]
     var customRangeStart: Date
     var customRangeEnd: Date
     var updatedAt: Date
+    var widgetSyncState: WidgetSyncState?
 
     static var initial: DashboardState {
         DashboardState(
@@ -24,6 +37,7 @@ struct DashboardState: Codable, Equatable {
             customRangeStart: Calendar.current.startOfDay(for: Date()),
             customRangeEnd: Calendar.current.date(byAdding: .day, value: 90, to: Calendar.current.startOfDay(for: Date())) ?? Date(),
             updatedAt: Date(),
+            widgetSyncState: WidgetSyncState.initial,
         )
     }
 }
