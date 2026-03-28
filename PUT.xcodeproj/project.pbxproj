@@ -1,0 +1,482 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08054BA5483DBBD5673CB8F1 /* SharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC9D0351562F9D3144462A72 /* SharedConstants.swift */; };
+		15C787F830C480A35DF34435 /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620F6907CEB0E6DF87953D89 /* EditorModel.swift */; };
+		1A93422D1F471F949414FE5C /* WorthProgressCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */; };
+		3372DCD151040C8A41F9405B /* WorthProgressCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */; };
+		3768D631A45E48A721F87A92 /* SharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC9D0351562F9D3144462A72 /* SharedConstants.swift */; };
+		49F5561E9A7EF85041835738 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */; };
+		6561BB3FDF94A36172C8862A /* PUTWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E068FEB570B42916B3F711F0 /* PUTWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6A8BB2A8C536E5A5002BD930 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */; };
+		6D82F3A7BBABA13715776DCC /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE95D22516835055B1A695C /* WidgetCardView.swift */; };
+		74145EF4DA9CBC6777BF6A66 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */; };
+		8A0C161621D517BC93C88D07 /* PUTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183E02563FE4CE1294952E5E /* PUTApp.swift */; };
+		A3BE7A204B6C8D21A84F8786 /* PUTWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94240C01F24621E2C415F9A /* PUTWidget.swift */; };
+		B36CDE33F830CCAEFC070842 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5ACCB04777BA479892AA39 /* ContentView.swift */; };
+		C9DFA801CA9FD5A06BD0E6B9 /* WidgetCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE95D22516835055B1A695C /* WidgetCardView.swift */; };
+		DD25FE0D49C2D10AF779BC4C /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */; };
+		E3607371AA8C05A559933E2B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2817E731978B35A13EC0A5FB /* Models.swift */; };
+		FEA155F8786F5539F082F6B3 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2817E731978B35A13EC0A5FB /* Models.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C79D63DBEB1F00F8432EA4DD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 634805033F2CB78D7238DAFF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AC9DD6C93818CF4AE00DE026;
+			remoteInfo = PUTWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		46A538C392799A14C51C2C8D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6561BB3FDF94A36172C8862A /* PUTWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		183E02563FE4CE1294952E5E /* PUTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PUTApp.swift; sourceTree = "<group>"; };
+		2817E731978B35A13EC0A5FB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorthProgressCalculator.swift; sourceTree = "<group>"; };
+		620F6907CEB0E6DF87953D89 /* EditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorModel.swift; sourceTree = "<group>"; };
+		7DE95D22516835055B1A695C /* WidgetCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCardView.swift; sourceTree = "<group>"; };
+		BA7C65E7A2B3409969DD2667 /* PUT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PUT.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
+		E068FEB570B42916B3F711F0 /* PUTWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PUTWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F94240C01F24621E2C415F9A /* PUTWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PUTWidget.swift; sourceTree = "<group>"; };
+		FC5ACCB04777BA479892AA39 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		FC9D0351562F9D3144462A72 /* SharedConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedConstants.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		46FD2B02A04C4F7C65E08D18 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FC5ACCB04777BA479892AA39 /* ContentView.swift */,
+				620F6907CEB0E6DF87953D89 /* EditorModel.swift */,
+				183E02563FE4CE1294952E5E /* PUTApp.swift */,
+			);
+			name = App;
+			path = Sources/App;
+			sourceTree = "<group>";
+		};
+		515C93112FD4414D39B98702 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D74B74AAAB44A55CDAE25ED7 /* Color+Hex.swift */,
+				2817E731978B35A13EC0A5FB /* Models.swift */,
+				FC9D0351562F9D3144462A72 /* SharedConstants.swift */,
+				BC1AEBD66D2033700C0C3AB1 /* SharedStore.swift */,
+				7DE95D22516835055B1A695C /* WidgetCardView.swift */,
+				57ED671D6F01B321A2DA7C6B /* WorthProgressCalculator.swift */,
+			);
+			name = Shared;
+			path = Sources/Shared;
+			sourceTree = "<group>";
+		};
+		5E57E7BF1A95A1D9C5F337F0 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				F94240C01F24621E2C415F9A /* PUTWidget.swift */,
+			);
+			name = Widget;
+			path = Sources/Widget;
+			sourceTree = "<group>";
+		};
+		EF79D82CAEE4F2AEF14FFA1E = {
+			isa = PBXGroup;
+			children = (
+				46FD2B02A04C4F7C65E08D18 /* App */,
+				515C93112FD4414D39B98702 /* Shared */,
+				5E57E7BF1A95A1D9C5F337F0 /* Widget */,
+				F1691F6B2DCB44D34D30B1B3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1691F6B2DCB44D34D30B1B3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BA7C65E7A2B3409969DD2667 /* PUT.app */,
+				E068FEB570B42916B3F711F0 /* PUTWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		703B074C57584F9BB70282F1 /* PUT */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 49EAF2D1A3EA1DF211FA0C15 /* Build configuration list for PBXNativeTarget "PUT" */;
+			buildPhases = (
+				B2F394782BDB9A06372F16AE /* Sources */,
+				46A538C392799A14C51C2C8D /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1D03916831C2C0EE7A5E0496 /* PBXTargetDependency */,
+			);
+			name = PUT;
+			packageProductDependencies = (
+			);
+			productName = PUT;
+			productReference = BA7C65E7A2B3409969DD2667 /* PUT.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AC9DD6C93818CF4AE00DE026 /* PUTWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6AFFD810CC8B95AEC2CA2132 /* Build configuration list for PBXNativeTarget "PUTWidgetExtension" */;
+			buildPhases = (
+				60CA3FD1B3AB429603B8FA6C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PUTWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = PUTWidgetExtension;
+			productReference = E068FEB570B42916B3F711F0 /* PUTWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		634805033F2CB78D7238DAFF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					703B074C57584F9BB70282F1 = {
+						ProvisioningStyle = Automatic;
+					};
+					AC9DD6C93818CF4AE00DE026 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2D335FB63C943291A85F4D98 /* Build configuration list for PBXProject "PUT" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EF79D82CAEE4F2AEF14FFA1E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F1691F6B2DCB44D34D30B1B3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				703B074C57584F9BB70282F1 /* PUT */,
+				AC9DD6C93818CF4AE00DE026 /* PUTWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		60CA3FD1B3AB429603B8FA6C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD25FE0D49C2D10AF779BC4C /* Color+Hex.swift in Sources */,
+				FEA155F8786F5539F082F6B3 /* Models.swift in Sources */,
+				A3BE7A204B6C8D21A84F8786 /* PUTWidget.swift in Sources */,
+				3768D631A45E48A721F87A92 /* SharedConstants.swift in Sources */,
+				74145EF4DA9CBC6777BF6A66 /* SharedStore.swift in Sources */,
+				C9DFA801CA9FD5A06BD0E6B9 /* WidgetCardView.swift in Sources */,
+				1A93422D1F471F949414FE5C /* WorthProgressCalculator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2F394782BDB9A06372F16AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				49F5561E9A7EF85041835738 /* Color+Hex.swift in Sources */,
+				B36CDE33F830CCAEFC070842 /* ContentView.swift in Sources */,
+				15C787F830C480A35DF34435 /* EditorModel.swift in Sources */,
+				E3607371AA8C05A559933E2B /* Models.swift in Sources */,
+				8A0C161621D517BC93C88D07 /* PUTApp.swift in Sources */,
+				08054BA5483DBBD5673CB8F1 /* SharedConstants.swift in Sources */,
+				6A8BB2A8C536E5A5002BD930 /* SharedStore.swift in Sources */,
+				6D82F3A7BBABA13715776DCC /* WidgetCardView.swift in Sources */,
+				3372DCD151040C8A41F9405B /* WorthProgressCalculator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1D03916831C2C0EE7A5E0496 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AC9DD6C93818CF4AE00DE026 /* PUTWidgetExtension */;
+			targetProxy = C79D63DBEB1F00F8432EA4DD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		20676B5E53ED9FFDF10E339F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		95B306CD4F085AC5ADA26251 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		99DA207501EA5FB48F557478 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/PUTWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/PUTWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.put.widget;
+				PRODUCT_NAME = PUTWidgetExtension;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		AC38C665B2A611EAB73815DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/PUT.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/PUT-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.put.app;
+				PRODUCT_NAME = PUT;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		AC61C0838950C4B5DE238942 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/PUT.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/PUT-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.put.app;
+				PRODUCT_NAME = PUT;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B19C4AE62292317164FC6C92 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/PUTWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/PUTWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.put.widget;
+				PRODUCT_NAME = PUTWidgetExtension;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2D335FB63C943291A85F4D98 /* Build configuration list for PBXProject "PUT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				20676B5E53ED9FFDF10E339F /* Debug */,
+				95B306CD4F085AC5ADA26251 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		49EAF2D1A3EA1DF211FA0C15 /* Build configuration list for PBXNativeTarget "PUT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC61C0838950C4B5DE238942 /* Debug */,
+				AC38C665B2A611EAB73815DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6AFFD810CC8B95AEC2CA2132 /* Build configuration list for PBXNativeTarget "PUTWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				99DA207501EA5FB48F557478 /* Debug */,
+				B19C4AE62292317164FC6C92 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 634805033F2CB78D7238DAFF /* Project object */;
+}
