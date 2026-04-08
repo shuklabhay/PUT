@@ -1,23 +1,24 @@
 import Foundation
 
 enum SharedConstants {
-    static let appGroupIdentifier: String = "group.local.put.shared"
     static let dashboardFileName: String = "dashboard_state.json"
     static let dashboardDidChangeNotificationName: String = "local.put.app.dashboardDidChange"
     static let downloadsLegacyStorageDirectoryName: String = "PUTSharedData"
     static let applicationSupportLegacyStorageDirectoryName: String = "PUT"
+    static let storageDirectoryName: String = "PUT"
+    static let widgetExtensionBundleIdentifier: String = "local.put.app.widget"
     static let widgetKind: String = "PUTWidget"
 
-    static var appGroupContainerURL: URL {
-        guard let containerURL: URL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) else {
-            preconditionFailure("Unable to resolve the shared App Group container.")
+    static var storageDirectoryURL: URL {
+        if Bundle.main.bundleIdentifier == widgetExtensionBundleIdentifier {
+            guard let applicationSupportURL: URL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+                preconditionFailure("Unable to resolve the widget Application Support directory.")
+            }
+
+            return applicationSupportURL.appending(path: storageDirectoryName, directoryHint: .isDirectory)
         }
 
-        return containerURL
-    }
-
-    static var storageFileURL: URL {
-        appGroupContainerURL.appending(path: dashboardFileName, directoryHint: .notDirectory)
+        return widgetContainerApplicationSupportDirectoryURL.appending(path: storageDirectoryName, directoryHint: .isDirectory)
     }
 
     static var applicationSupportLegacyFileURL: URL {
@@ -28,6 +29,20 @@ enum SharedConstants {
         return applicationSupportURL
             .appending(path: applicationSupportLegacyStorageDirectoryName, directoryHint: .isDirectory)
             .appending(path: dashboardFileName, directoryHint: .notDirectory)
+    }
+
+    static var storageFileURL: URL {
+        storageDirectoryURL.appending(path: dashboardFileName, directoryHint: .notDirectory)
+    }
+
+    static var widgetContainerApplicationSupportDirectoryURL: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appending(path: "Library", directoryHint: .isDirectory)
+            .appending(path: "Containers", directoryHint: .isDirectory)
+            .appending(path: widgetExtensionBundleIdentifier, directoryHint: .isDirectory)
+            .appending(path: "Data", directoryHint: .isDirectory)
+            .appending(path: "Library", directoryHint: .isDirectory)
+            .appending(path: "Application Support", directoryHint: .isDirectory)
     }
 
     static var downloadsLegacyFileURL: URL {

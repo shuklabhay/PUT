@@ -17,11 +17,6 @@ targets:
       - path: Sources/App
       - path: Sources/Shared
       - path: Resources/App
-    entitlements:
-      path: Config/PUT.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.local.put.shared
     info:
       path: Config/PUT-Info.plist
       properties:
@@ -35,8 +30,7 @@ targets:
         PRODUCT_NAME: PUT
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Config/PUT-Info.plist
-        CODE_SIGN_ENTITLEMENTS: Config/PUT.entitlements
-        ENABLE_APP_SANDBOX: YES
+        ENABLE_APP_SANDBOX: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
     dependencies:
@@ -48,11 +42,6 @@ targets:
     sources:
       - path: Sources/Widget
       - path: Sources/Shared
-    entitlements:
-      path: Config/PUTWidget.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.local.put.shared
     info:
       path: Config/PUTWidget-Info.plist
       properties:

@@ -6,6 +6,7 @@ struct SharedStore: @unchecked Sendable {
 
     private let fileURL: URL
     private let legacyFileURLs: [URL]
+    private let storageDirectoryURL: URL
 
     init(
         fileURL: URL = SharedConstants.storageFileURL,
@@ -13,9 +14,11 @@ struct SharedStore: @unchecked Sendable {
             SharedConstants.applicationSupportLegacyFileURL,
             SharedConstants.downloadsLegacyFileURL,
         ],
+        storageDirectoryURL: URL = SharedConstants.storageDirectoryURL,
     ) {
         self.fileURL = fileURL
         self.legacyFileURLs = legacyFileURLs
+        self.storageDirectoryURL = storageDirectoryURL
     }
 
     func load(persistInitialState: Bool = true, shouldReloadWidgetOnCreate: Bool = true) -> DashboardState {
@@ -54,7 +57,7 @@ struct SharedStore: @unchecked Sendable {
         nextState.updatedAt = Date()
 
         do {
-            try FileManager.default.createDirectory(at: SharedConstants.appGroupContainerURL, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: storageDirectoryURL, withIntermediateDirectories: true)
             try JSONEncoder().encode(nextState).write(to: fileURL, options: [.atomic])
             DistributedNotificationCenter.default().postNotificationName(
                 Notification.Name(SharedConstants.dashboardDidChangeNotificationName),

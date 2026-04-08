@@ -1,0 +1,51 @@
+name: Build Release App
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - fix/non-expiring-build
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Build app bundle
+        run: |
+          xcodebuild \
+            -project PUT.xcodeproj \
+            -scheme PUT \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Ad hoc sign release bundle
+        run: |
+          codesign \
+            --force \
+            --sign - \
+            --entitlements Config/PUTWidget.entitlements \
+            build/Build/Products/Release/PUT.app/Contents/PlugIns/PUTWidgetExtension.appex
+          codesign \
+            --force \
+            --sign - \
+            build/Build/Products/Release/PUT.app
+
+      - name: Package app bundle
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Release/PUT.app PUT.app.zip
+
+      - name: Upload app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PUT.app
+          path: PUT.app.zip
