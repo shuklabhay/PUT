@@ -28,6 +28,18 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Ad hoc sign release bundle
+        run: |
+          codesign \
+            --force \
+            --sign - \
+            --entitlements Config/PUTWidget.entitlements \
+            build/Build/Products/Release/PUT.app/Contents/PlugIns/PUTWidgetExtension.appex
+          codesign \
+            --force \
+            --sign - \
+            build/Build/Products/Release/PUT.app
+
       - name: Package app bundle
         run: |
           ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Release/PUT.app PUT.app.zip

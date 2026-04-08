@@ -11,6 +11,7 @@ struct SharedStore: @unchecked Sendable {
     init(
         fileURL: URL = SharedConstants.storageFileURL,
         legacyFileURLs: [URL] = [
+            SharedConstants.applicationSupportLegacyFileURL,
             SharedConstants.downloadsLegacyFileURL,
         ],
         storageDirectoryURL: URL = SharedConstants.storageDirectoryURL,
