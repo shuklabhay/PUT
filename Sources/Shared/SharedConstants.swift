@@ -1,33 +1,22 @@
 import Foundation
 
 enum SharedConstants {
-    static let appGroupIdentifier: String = "group.local.put.shared"
     static let dashboardFileName: String = "dashboard_state.json"
     static let dashboardDidChangeNotificationName: String = "local.put.app.dashboardDidChange"
     static let downloadsLegacyStorageDirectoryName: String = "PUTSharedData"
-    static let applicationSupportLegacyStorageDirectoryName: String = "PUT"
+    static let storageDirectoryName: String = "PUT"
     static let widgetKind: String = "PUTWidget"
 
-    static var appGroupContainerURL: URL {
-        guard let containerURL: URL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) else {
-            preconditionFailure("Unable to resolve the shared App Group container.")
-        }
-
-        return containerURL
-    }
-
-    static var storageFileURL: URL {
-        appGroupContainerURL.appending(path: dashboardFileName, directoryHint: .notDirectory)
-    }
-
-    static var applicationSupportLegacyFileURL: URL {
+    static var storageDirectoryURL: URL {
         guard let applicationSupportURL: URL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
             preconditionFailure("Unable to resolve the Application Support directory.")
         }
 
-        return applicationSupportURL
-            .appending(path: applicationSupportLegacyStorageDirectoryName, directoryHint: .isDirectory)
-            .appending(path: dashboardFileName, directoryHint: .notDirectory)
+        return applicationSupportURL.appending(path: storageDirectoryName, directoryHint: .isDirectory)
+    }
+
+    static var storageFileURL: URL {
+        storageDirectoryURL.appending(path: dashboardFileName, directoryHint: .notDirectory)
     }
 
     static var downloadsLegacyFileURL: URL {
